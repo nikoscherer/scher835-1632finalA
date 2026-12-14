@@ -30,7 +30,8 @@ public class Intersection {
     }
 
     public ArrayList<Direction> getNextDirections(Direction dir_from_origin) {
-        return rules.get(dir_from_origin);
+        return (rules.get(dir_from_origin) == null? new ArrayList<>() :
+                rules.get(dir_from_origin));
     }
 
     public int getRow() {
