@@ -17,8 +17,20 @@ public class Intersection {
         rules = new HashMap<>();
     }
 
-    public ArrayList<Direction> getNextDirections(Direction dir_to_origin) {
-        return rules.get(dir_to_origin);
+    public void addNextDirection(Direction dir_from_origin,
+                                  Direction next_dir) {
+        if (rules.containsKey(dir_from_origin)) {
+            rules.get(dir_from_origin).add(next_dir);
+        } else {
+            ArrayList<Direction> dir_array = new ArrayList<>();
+            dir_array.add(next_dir);
+
+            rules.put(dir_from_origin, dir_array);
+        }
+    }
+
+    public ArrayList<Direction> getNextDirections(Direction dir_from_origin) {
+        return rules.get(dir_from_origin);
     }
 
     public int getRow() {
